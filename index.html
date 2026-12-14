@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel empresarial interactivo de demostración para MARNATURA.">
+  <title>MARNATURA | Panel de control</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- jQuery se carga desde su biblioteca oficial mediante CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Inicio MARNATURA">
+      <span class="brand-mark">M</span>
+      <span>MARNATURA<small>Panel empresarial</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="demo-label">● DEMOSTRACIÓN</span>
+      <span id="today"></span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="menu-title">MENÚ PRINCIPAL</p>
+      <button class="nav-btn active" data-view="resumen">▦ <span>Resumen</span></button>
+      <button class="nav-btn" data-view="ventas">↗ <span>Ventas</span></button>
+      <button class="nav-btn" data-view="inventario">▤ <span>Inventario</span></button>
+      <button class="nav-btn" data-view="personal">♙ <span>Personal</span></button>
+      <div class="sidebar-note">
+        <strong>Panel de práctica</strong>
+        <p>Los datos son simulados y se utilizan únicamente con fines académicos.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">CENTRO DE INFORMACIÓN</p>
+          <h1>Panel de control</h1>
+          <p class="subtitle">Consulta los indicadores principales de tu empresa.</p>
+        </div>
+        <button id="refreshBtn" class="primary-btn">↻ Actualizar datos</button>
+      </section>
+
+      <section class="search-area">
+        <label for="searchInput">Buscar en el panel</label>
+        <input id="searchInput" type="search" placeholder="Escribe un producto, área o empleado..." autocomplete="off">
+        <small id="searchHelp">Escribe para filtrar los registros. Presiona Enter para mostrar el resultado.</small>
+        <p id="keyboardMessage" class="keyboard-message" aria-live="polite"></p>
+      </section>
+
+      <section id="view-resumen" class="view-panel">
+        <div class="section-heading">
+          <div><h2>Resumen general</h2><p>Indicadores principales del negocio.</p></div>
+          <span class="period">Periodo: junio 2026</span>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card" tabindex="0" data-detail="Las ventas acumuladas simuladas del mes son de $48,500 pesos.">
+            <span class="metric-icon green">↗</span><p>Ventas del mes</p><strong>$48,500</strong><small class="positive">▲ 12% respecto al mes anterior</small>
+          </article>
+          <article class="metric-card" tabindex="0" data-detail="Hay 245 unidades disponibles sumando todos los productos registrados.">
+            <span class="metric-icon blue">▤</span><p>Unidades en inventario</p><strong>245</strong><small>5 productos registrados</small>
+          </article>
+          <article class="metric-card" tabindex="0" data-detail="El ejemplo contempla ocho personas registradas en el equipo.">
+            <span class="metric-icon purple">♙</span><p>Personal activo</p><strong>8</strong><small>Equipo de trabajo</small>
+          </article>
+          <article class="metric-card" tabindex="0" data-detail="El rendimiento promedio simulado del equipo es de 92 por ciento.">
+            <span class="metric-icon orange">★</span><p>Rendimiento general</p><strong>92%</strong><small class="positive">▲ 4% respecto al mes anterior</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel-card">
+            <div class="card-heading"><div><h3>Ventas por mes</h3><p>Selecciona una barra para ver el detalle.</p></div><span class="tag">2026</span></div>
+            <div class="chart" id="salesChart" aria-label="Gráfico de ventas mensuales">
+              <div class="chart-row"><span>Enero</span><button class="bar-wrap" data-month="Enero" data-value="$28,000"><span class="bar" style="width:56%"></span></button><b>$28 mil</b></div>
+              <div class="chart-row"><span>Febrero</span><button class="bar-wrap" data-month="Febrero" data-value="$34,000"><span class="bar" style="width:68%"></span></button><b>$34 mil</b></div>
+              <div class="chart-row"><span>Marzo</span><button class="bar-wrap" data-month="Marzo" data-value="$31,000"><span class="bar" style="width:62%"></span></button><b>$31 mil</b></div>
+              <div class="chart-row"><span>Abril</span><button class="bar-wrap" data-month="Abril" data-value="$39,000"><span class="bar" style="width:78%"></span></button><b>$39 mil</b></div>
+              <div class="chart-row"><span>Mayo</span><button class="bar-wrap" data-month="Mayo" data-value="$43,000"><span class="bar" style="width:86%"></span></button><b>$43 mil</b></div>
+              <div class="chart-row"><span>Junio</span><button class="bar-wrap" data-month="Junio" data-value="$48,500"><span class="bar" style="width:97%"></span></button><b>$48.5 mil</b></div>
+            </div>
+            <div id="chartDetail" class="detail-box" aria-live="polite">Haz clic en una barra para consultar el detalle de ese mes.</div>
+          </article>
+          <article class="panel-card">
+            <div class="card-heading"><div><h3>Productos destacados</h3><p>Resumen de existencias.</p></div></div>
+            <div class="product-highlight"><span>🌿</span><div><strong>Infusión relajante</strong><small>80 unidades</small></div><b class="stock-good">Disponible</b></div>
+            <div class="product-highlight"><span>🍃</span><div><strong>Crema herbal</strong><small>65 unidades</small></div><b class="stock-good">Disponible</b></div>
+            <div class="product-highlight"><span>🌼</span><div><strong>Esencia floral</strong><small>12 unidades</small></div><b class="stock-low">Pocas piezas</b></div>
+            <button class="text-btn" data-go="inventario">Consultar inventario →</button>
+          </article>
+        </div>
+        <article class="panel-card notice-card">
+          <button id="noticeToggle" class="notice-toggle" aria-expanded="true">ⓘ ¿Cómo funciona este panel? <span>⌄</span></button>
+          <div id="noticeContent"><p>Este panel reúne información de ejemplo para facilitar la consulta de ventas, inventario y personal. Puedes cambiar de sección desde el menú, buscar registros y seleccionar las barras del gráfico. No representa información financiera ni laboral real.</p></div>
+        </article>
+      </section>
+
+      <section id="view-ventas" class="view-panel hidden">
+        <div class="section-heading"><div><h2>Ventas</h2><p>Registro de ventas de ejemplo.</p></div></div>
+        <article class="panel-card">
+          <h3>Resumen de ventas</h3>
+          <div class="table-wrap"><table><thead><tr><th>Mes</th><th>Ventas</th><th>Estado</th></tr></thead><tbody>
+            <tr><td>Enero</td><td>$28,000</td><td><span class="status">Registrado</span></td></tr>
+            <tr><td>Febrero</td><td>$34,000</td><td><span class="status">Registrado</span></td></tr>
+            <tr><td>Marzo</td><td>$31,000</td><td><span class="status">Registrado</span></td></tr>
+            <tr><td>Abril</td><td>$39,000</td><td><span class="status">Registrado</span></td></tr>
+            <tr><td>Mayo</td><td>$43,000</td><td><span class="status">Registrado</span></td></tr>
+            <tr><td>Junio</td><td>$48,500</td><td><span class="status">Registrado</span></td></tr>
+          </tbody></table></div>
+        </article>
+      </section>
+
+      <section id="view-inventario" class="view-panel hidden">
+        <div class="section-heading"><div><h2>Inventario</h2><p>Consulta de productos y existencias.</p></div></div>
+        <article class="panel-card">
+          <div class="table-wrap"><table id="inventoryTable"><thead><tr><th>Producto</th><th>Categoría</th><th>Unidades</th><th>Disponibilidad</th></tr></thead><tbody>
+            <tr><td>Infusión relajante</td><td>Tés</td><td>80</td><td><span class="status">Disponible</span></td></tr>
+            <tr><td>Crema herbal</td><td>Cuidado personal</td><td>65</td><td><span class="status">Disponible</span></td></tr>
+            <tr><td>Esencia floral</td><td>Esencias</td><td>12</td><td><span class="status warning">Existencia baja</span></td></tr>
+            <tr><td>Jabón de avena</td><td>Cuidado personal</td><td>48</td><td><span class="status">Disponible</span></td></tr>
+            <tr><td>Pomada de árnica</td><td>Herbolaria</td><td>40</td><td><span class="status">Disponible</span></td></tr>
+          </tbody></table></div>
+        </article>
+      </section>
+
+      <section id="view-personal" class="view-panel hidden">
+        <div class="section-heading"><div><h2>Rendimiento del personal</h2><p>Indicadores demostrativos del equipo.</p></div></div>
+        <article class="panel-card">
+          <div class="table-wrap"><table><thead><tr><th>Colaborador/a</th><th>Área</th><th>Indicador</th><th>Resultado</th></tr></thead><tbody>
+            <tr><td>Andrea</td><td>Ventas</td><td>Atención</td><td>95%</td></tr>
+            <tr><td>Daniel</td><td>Almacén</td><td>Organización</td><td>90%</td></tr>
+            <tr><td>Mariana</td><td>Producción</td><td>Calidad</td><td>94%</td></tr>
+            <tr><td>José</td><td>Ventas</td><td>Atención</td><td>89%</td></tr>
+          </tbody></table></div>
+          <p class="note">Los nombres y resultados son ficticios. No deben utilizarse para evaluar personas reales.</p>
+        </article>
+      </section>
+
+      <footer>© 2026 MARNATURA · Proyecto académico de JavaScript y jQuery · Datos simulados</footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
